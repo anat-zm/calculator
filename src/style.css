@@ -1,0 +1,364 @@
+:root {
+  --ink: #4a4458;
+  --muted: #6a6276;
+  --line: rgba(74, 68, 88, 0.1);
+  --sand: #f4efe8;
+  --paper: #fffaf5;
+  --blush: #f0d5d2;
+  --rose: #e4b8b4;
+  --sage: #c9d6c6;
+  --lilac: #d9d0e4;
+  --peach: #f3ddc9;
+  --shadow: 0 18px 50px rgba(74, 68, 88, 0.08);
+  --radius: 1.25rem;
+  color: var(--ink);
+  background: var(--sand);
+  font-family: Nunito, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, var(--lilac) 0%, transparent 55%),
+    radial-gradient(900px 420px at 110% 0%, var(--peach) 0%, transparent 50%),
+    radial-gradient(800px 500px at 80% 110%, var(--sage) 0%, transparent 55%),
+    var(--sand);
+  color: var(--ink);
+}
+
+#app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.topbar-start {
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+
+.back {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 80%, var(--sage));
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.back svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.topbar-nav {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.topbar-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+}
+
+.topbar-nav a.is-active {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 55%, var(--lilac));
+}
+
+.view {
+  display: grid;
+  place-items: start center;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.calculator {
+  width: min(100%, 22.5rem);
+  margin-top: 1.5rem;
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.9rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.display {
+  margin: 0;
+  padding: 1.1rem 1.15rem 0.9rem;
+  min-height: 4.25rem;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.8rem, 7vw, 2.4rem);
+  font-weight: 500;
+  text-align: right;
+  background: color-mix(in srgb, var(--sand) 70%, var(--paper));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(3.35rem, auto));
+  grid-template-areas:
+    "c neg divide mul"
+    "n7 n8 n9 sub"
+    "n4 n5 n6 add"
+    "n1 n2 n3 ."
+    "n0 n0 dec .";
+  gap: 0.55rem;
+}
+
+[data-action="clear"] {
+  grid-area: c;
+}
+
+[data-action="negate"] {
+  grid-area: neg;
+}
+
+[data-operation="divide"] {
+  grid-area: divide;
+}
+
+[data-operation="multiply"] {
+  grid-area: mul;
+}
+
+[data-digit="7"] {
+  grid-area: n7;
+}
+
+[data-digit="8"] {
+  grid-area: n8;
+}
+
+[data-digit="9"] {
+  grid-area: n9;
+}
+
+[data-operation="subtract"] {
+  grid-area: sub;
+}
+
+[data-digit="4"] {
+  grid-area: n4;
+}
+
+[data-digit="5"] {
+  grid-area: n5;
+}
+
+[data-digit="6"] {
+  grid-area: n6;
+}
+
+[data-operation="add"] {
+  grid-area: add;
+}
+
+[data-digit="1"] {
+  grid-area: n1;
+}
+
+[data-digit="2"] {
+  grid-area: n2;
+}
+
+[data-digit="3"] {
+  grid-area: n3;
+}
+
+[data-action="decimal"] {
+  grid-area: dec;
+}
+
+.keys button {
+  min-height: 3.35rem;
+  height: 100%;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--paper) 70%, var(--sand));
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.keys button:hover {
+  background: color-mix(in srgb, var(--paper) 40%, var(--peach));
+}
+
+.keys button:focus-visible,
+.back:focus-visible,
+.topbar-nav a:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ink) 55%, var(--lilac));
+  outline-offset: 2px;
+}
+
+.key-muted {
+  background: color-mix(in srgb, var(--paper) 40%, var(--lilac));
+}
+
+.key-op {
+  background: color-mix(in srgb, var(--paper) 30%, var(--sage));
+}
+
+.key-eq,
+[data-action="equals"] {
+  grid-column: 4;
+  grid-row: 4 / span 2;
+  background: color-mix(in srgb, var(--paper) 20%, var(--rose));
+}
+
+.key-zero {
+  grid-area: n0;
+}
+
+.page {
+  width: min(100%, 40rem);
+  padding: 1.5rem 1.6rem 2rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.page h1,
+.page h2,
+.entry h2,
+.entry-block h3 {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
+}
+
+.page h1 {
+  font-size: 2rem;
+}
+
+.page h2,
+.entry h2 {
+  font-size: 1.2rem;
+}
+
+.lede,
+.page p,
+.entry-block p {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.page ul,
+.entry-block ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+kbd {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+  padding: 0.05em 0.35em;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--sand) 80%, var(--lilac));
+}
+
+.timeline {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.entry {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.05rem 1.1rem;
+  border-radius: 1.2rem;
+  background: color-mix(in srgb, var(--sand) 65%, var(--paper));
+  border: 1px solid var(--line);
+}
+
+.entry:nth-child(3n) {
+  background: color-mix(in srgb, var(--paper) 70%, var(--sage));
+}
+
+.entry:nth-child(3n + 1) {
+  background: color-mix(in srgb, var(--paper) 70%, var(--blush));
+}
+
+.entry:nth-child(3n + 2) {
+  background: color-mix(in srgb, var(--paper) 70%, var(--lilac));
+}
+
+.entry-block {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.entry-block h3 {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: Nunito, "Segoe UI", sans-serif;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding-inline: 0.9rem;
+  }
+
+  .calculator,
+  .page {
+    margin-top: 0.4rem;
+  }
+}
