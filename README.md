@@ -26,11 +26,17 @@ divide(8, 2); // 4
 calculate(7, "multiply", 6); // 42
 ```
 
-## Check types
+## Develop
 
 ```bash
 npm install
-npm run typecheck
+npm run dev
 ```
 
-Node.js 22 or newer can import the module directly. TypeScript is a development dependency used only for `npm run typecheck`.
+The Vite server serves the calculator at http://127.0.0.1:5173. The keypad calls `calculate` for add, subtract, multiply, and divide. Layout and visual design still come later.
+
+## Check types
+
+```bash
+npm run typecheck
+```
