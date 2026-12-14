@@ -4,34 +4,40 @@ A calculator for phone, medium, and desktop screens. It adds, subtracts, multipl
 
 Written by Anat Zimmerman. Decisions live in [TRANSCRIPT.md](TRANSCRIPT.md) and in the in-app Transcript and About pages.
 
-## Run from a zip file
+## How to run
 
-You do not need Git. You do need a network connection the first time, so `npm` can download packages.
+The supported way to run this app is the Vite development server. You need [Node.js 22](https://nodejs.org/) or newer (npm is included) and a network connection the first time so packages can download. Git is optional.
 
-1. Install [Node.js 22](https://nodejs.org/) or newer. npm is included. Check with:
+Check Node and npm:
 
-   ```bash
-   node -v
-   npm -v
-   ```
+```bash
+node -v
+npm -v
+```
 
-2. Unzip the archive. Open a terminal in the folder that contains `package.json` (GitHub zips often nest that folder one level down, for example `calculator-main`).
+### From a zip file
 
-3. Install dependencies:
+1. Unzip the archive.
+2. Open a terminal in the folder that contains `package.json` (GitHub zips often nest that folder one level down, for example `calculator-main`).
+3. Install dependencies and start the server:
 
    ```bash
    npm install
-   ```
-
-4. Start the development server:
-
-   ```bash
    npm run dev
    ```
 
-5. Open [http://127.0.0.1:5173](http://127.0.0.1:5173) in a browser. Leave the terminal running while you use the app. Stop the server with `Ctrl+C`.
+4. Open [http://127.0.0.1:5173](http://127.0.0.1:5173) in a browser. Leave the terminal running while you use the app. Stop the server with `Ctrl+C`.
 
-Same commands on Windows (PowerShell or Command Prompt), macOS, and Linux.
+### From a git clone
+
+```bash
+git clone https://github.com/anat-zm/calculator.git
+cd calculator
+npm install
+npm run dev
+```
+
+Then open [http://127.0.0.1:5173](http://127.0.0.1:5173). Same commands on Windows (PowerShell or Command Prompt), macOS, and Linux.
 
 ### Pages
 
@@ -67,3 +73,7 @@ npm run preview
 ```
 
 `preview` serves the built files. The URL Vite prints is the one to open (often http://127.0.0.1:4173).
+
+## AI
+
+This app was built in Cursor with the **Cursor Agent**, using the **Grok 4.6** model. **Cloud Agents** helped with environment setup and later implementation. The product decisions, copy, and direction are Anat Zimmerman’s.

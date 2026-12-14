@@ -117,4 +117,20 @@ Anat asked that the README show every instruction needed to run the app when the
 
 - `README.md` — zip-to-running-app steps.
 
+## 2026-12-14 16:10 (Asia/Jerusalem) — README run and AI
+
+### Asked
+
+Anat asked the README to state how the app should be run, and exactly how AI was used (Cursor Agent, model), similar to About.
+
+### Decided
+
+- Make “How to run” the main heading: Vite `npm run dev`, zip and git clone, then the three URLs.
+- Name Cursor Agent, Grok 4.6, and Cloud Agents in both README and About.
+
+### Changed
+
+- `README.md` — How to run; AI section.
+- `src/views.ts` — About AI line matches that wording.
+
 

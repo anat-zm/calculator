@@ -42,6 +42,6 @@ export const aboutMarkup = `
       <li>Integration: keypad and keyboard flows such as <kbd>88 * -55</kbd>, clear, and the About/Transcript shell without a page reload.</li>
     </ul>
     <h2>AI</h2>
-    <p>Built in Cursor with Grok 4.6. Cloud Agents helped with environment setup and later implementation. The product decisions, copy, and direction are Anat’s.</p>
+    <p>Built in Cursor with the Cursor Agent, using the Grok 4.6 model. Cloud Agents helped with environment setup and later implementation. The product decisions, copy, and direction are Anat Zimmerman’s.</p>
   </article>
 `;
