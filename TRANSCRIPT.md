@@ -88,4 +88,33 @@ Anat asked for negative numbers, including typing `88 * -55`; tests to match; a 
 - Tests for negatives, routing, shell, and transcript rendering.
 - Removed the separate `about.html` document.
 
+## 2026-12-14 15:55 (Asia/Jerusalem) — About tests
+
+### Asked
+
+Anat asked the About page to say which tests are in place.
+
+### Decided
+
+- Keep it short: Vitest command, then unit vs integration, matching the suite we actually run.
+
+### Changed
+
+- `src/views.ts` — Tests section on About.
+- `src/shell.test.ts` — asserts that section is present.
+
+## 2026-12-14 16:01 (Asia/Jerusalem) — README for a zip
+
+### Asked
+
+Anat asked that the README show every instruction needed to run the app when the repo is packed in a zip file.
+
+### Decided
+
+- Assume no Git. Start from unzip, Node 22+, `npm install`, `npm run dev`, and the three URLs. Include tests, typecheck, and optional build/preview.
+
+### Changed
+
+- `README.md` — zip-to-running-app steps.
+
 

@@ -35,6 +35,12 @@ export const aboutMarkup = `
       <li>Vite</li>
       <li>Vitest with happy-dom</li>
     </ul>
+    <h2>Tests</h2>
+    <p>Vitest, run with <kbd>npm test</kbd>.</p>
+    <ul>
+      <li>Unit: the four operations (including negatives), divide-by-zero and overflow, the input engine, keyboard mapping, routes, and transcript rendering.</li>
+      <li>Integration: keypad and keyboard flows such as <kbd>88 * -55</kbd>, clear, and the About/Transcript shell without a page reload.</li>
+    </ul>
     <h2>AI</h2>
     <p>Built in Cursor with Grok 4.6. Cloud Agents helped with environment setup and later implementation. The product decisions, copy, and direction are Anat’s.</p>
   </article>

@@ -29,6 +29,8 @@ describe("app shell", () => {
     expect(root.querySelector("h1")?.textContent).toBe("About");
     expect(root.textContent).toContain("Anat Zimmerman");
     expect(root.textContent).toContain("Grok 4.6");
+    expect(root.textContent).toContain("Unit:");
+    expect(root.textContent).toContain("Integration:");
     expect(root.querySelector("#display")).toBeNull();
     expect(root.querySelector(".topbar")).not.toBeNull();
     expect(root.querySelector(".back")).not.toBeNull();
